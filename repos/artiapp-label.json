@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "futabooo/artiapp-label 固有。functions/(Cloud Functions・純 Dart)と tools/store/ の依存の固定方針(github>futabooo/renovate-config//repos/artiapp-label)",
+  "packageRules": [
+    {
+      "description": "functions/pubspec.yaml・tools/store/pubspec.yaml は完全固定(キャレット無し)を維持する。Renovate が PR で範囲指定(^)へ書き換えないよう、更新方式を pin に固定する(ADR-0021 決定 3・ADR-0051)",
+      "matchManagers": ["pub"],
+      "matchFileNames": ["functions/pubspec.yaml", "tools/store/pubspec.yaml"],
+      "rangeStrategy": "pin"
+    },
+    {
+      "description": "functions/ の build_runner は firebase_functions が使える build の版に縛られる。build_runner 2.17.0 以降は build 5.x を要求するが、firebase_functions は 0.8.0 時点でも build ^4.0.4 のため依存解決が失敗し、Renovate は lockfile を更新できず PR が赤いまま残る(artiapp-label#172)。firebase_functions が build 5 に対応したらこのルールを外す",
+      "matchManagers": ["pub"],
+      "matchFileNames": ["functions/pubspec.yaml"],
+      "matchDepNames": ["build_runner"],
+      "allowedVersions": "<2.17.0"
+    },
+    {
+      "description": "functions/・tools/store/ の pin(上のルール)はパッケージ向けで、environment.sdk(Renovate 上の依存名は dart)には効かせない。SDK の版は .mise.toml の dart で固定しており、pubspec.yaml は動く下限を書く場所。ここまで固定すると Dart の更新のたびに .mise.toml との 2 本の PR を同時に入れないと pub get が落ちる(artiapp-label#81)",
+      "matchManagers": ["pub"],
+      "matchFileNames": ["functions/pubspec.yaml", "tools/store/pubspec.yaml"],
+      "matchDepNames": ["dart"],
+      "enabled": false
+    },
+    {
+      "description": "firebase_functions・firebase_admin_sdk・google_cloud_firestore はプレ 1.0(0.x)のため、0.7.0→0.8.0 のような minor バンプが実質破壊的変更になる(2026-08-27 時点で 3 件の breaking change を経験済み)。minor も major と同じ重さ(breaking-change ラベル・コミット接頭辞)で扱い、Dependency Dashboard で承認するまで PR を作らない",
+      "matchManagers": ["pub"],
+      "matchFileNames": ["functions/pubspec.yaml"],
+      "matchPackageNames": [
+        "firebase_functions",
+        "firebase_admin_sdk",
+        "google_cloud_firestore"
+      ],
+      "matchUpdateTypes": ["minor", "major"],
+      "labels": ["dependencies", "breaking-change"],
+      "commitMessagePrefix": "BREAKING(functions):",
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

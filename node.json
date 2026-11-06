@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Node / Cloudflare Workers のプロジェクトで一緒に上げるべきパッケージの group(github>futabooo/renovate-config:node)",
+  "packageRules": [
+    {
+      "groupName": "cloudflare",
+      "matchPackageNames": ["wrangler", "@cloudflare/**"]
+    },
+    {
+      "groupName": "hono",
+      "matchPackageNames": ["hono", "honox", "@hono/**"]
+    },
+    {
+      "groupName": "drizzle",
+      "matchPackageNames": ["drizzle-orm", "drizzle-kit"]
+    },
+    {
+      "groupName": "testing",
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/**",
+        "@playwright/test",
+        "playwright-core",
+        "@axe-core/playwright"
+      ]
+    },
+    {
+      "groupName": "vite",
+      "matchPackageNames": ["vite", "@vitejs/**"]
+    }
+  ]
+}

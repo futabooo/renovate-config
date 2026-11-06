@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": ".github/workflows/renovate-config.yaml でダイジェスト固定している renovate/renovate イメージを更新対象にする。renovate-config-validator を CI で回しているリポジトリが足す(github>futabooo/renovate-config:renovate-config-validator)",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/renovate-config\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?<depName>renovate/renovate):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "futabooo/thumbnail-lab 固有(github>futabooo/renovate-config//repos/thumbnail-lab)",
+  "packageRules": [
+    {
+      "description": "@types/node のメジャーは .tool-versions の Node と揃える。Node を上げるときにここも一緒に上げる",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<25"
+    }
+  ]
+}

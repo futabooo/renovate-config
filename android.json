@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Android アプリ(Kotlin / Flutter の android/)のビルドツールチェーン(github>futabooo/renovate-config:android)",
+  "packageRules": [
+    {
+      "description": "Gradle・AGP・Kotlin は互いの対応版で縛られ合う(AGP 9.0 は Gradle 9.1 以上が必要など)。別々の PR で来ると片方だけ上げて組み合わせを壊しやすいため、1 本の PR にまとめる",
+      "matchManagers": ["gradle-wrapper", "gradle"],
+      "matchDepNames": [
+        "gradle",
+        "com.android.application",
+        "org.jetbrains.kotlin.android"
+      ],
+      "groupName": "Android build toolchain (Gradle / AGP / Kotlin)"
+    }
+  ]
+}

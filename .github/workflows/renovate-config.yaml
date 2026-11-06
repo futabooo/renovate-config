@@ -1,0 +1,44 @@
+name: renovate-config
+
+# ここの preset は他リポジトリの renovate.json から extends で読まれるだけで、
+# 壊れていてもこのリポジトリの通常の作業では気付けない。PR の段階で検証する。
+on:
+  pull_request:
+    paths:
+      - "**/*.json"
+      - package-lock.json
+      - .github/workflows/renovate-config.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: JSON の整形チェック (biome)
+        run: |
+          npm ci
+          npx biome ci .
+      # validator は Renovate 本体を動かすため、npx で latest を引くと未固定の依存ツリーを
+      # CI で実行することになる。イメージをダイジェストで固定し、推移的依存まで再現可能にする。
+      # バージョンとダイジェストは renovate.json(renovate-config-validator preset)が自動更新する。
+      # validator は preset 解決もネットワークアクセスもしないため --network none で動く。
+      # extends 先(github>futabooo/renovate-config:xxx)の存在は検証されないので、
+      # preset を増やしたり名前を変えたときは配布先の Dependency Dashboard で確認する。
+      - name: preset のスキーマ検証
+        run: |
+          docker run --rm --network none \
+            -v "$PWD:/work:ro" -w /work \
+            renovate/renovate:44.178.3@sha256:3d11682cbd374f66d770dbe5f55559053eb67267a2b5d64e7903d5ebdbd13f43 \
+            renovate-config-validator --strict \
+              default.json automerge.json node.json android.json flutter.json \
+              renovate-config-validator.json repos/*.json renovate.json

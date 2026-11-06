@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>futabooo/renovate-config",
+    "github>futabooo/renovate-config:automerge",
+    "github>futabooo/renovate-config:renovate-config-validator"
+  ]
+}

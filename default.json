@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "全リポジトリ共通。言語や依存パッケージに依存しない設定だけを置く(github>futabooo/renovate-config)",
+  "extends": ["config:best-practices"],
+  "timezone": "Asia/Tokyo",
+  "labels": ["dependencies"],
+  "schedule": ["before 9am on friday"],
+  "minimumReleaseAge": "7 days",
+  "lockFileMaintenance": {
+    "description": "config:best-practices の既定(月曜 4 時より前)では Mend の実行枠に当たらず一度も PR にならなかった(artiapp-label で実測)。vulnerabilityAlerts は npm の推移的依存を直さないため、推移的依存の脆弱性はこの PR で拾う。他の更新と同じ金曜の枠にそろえる",
+    "enabled": true,
+    "schedule": ["before 9am on friday"]
+  },
+  "mise": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "CI 系の更新はアプリやライブラリの利用者に関係ないので ci ラベルを付ける。リリースノートを生成するリポジトリは .github/release.yml で除外する。custom.regex は renovate-config workflow の Renovate イメージなど CI の道具の更新",
+      "matchManagers": [
+        "github-actions",
+        "dockerfile",
+        "devcontainer",
+        "custom.regex"
+      ],
+      "addLabels": ["ci"]
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["dependencies", "security"],
+    "minimumReleaseAge": "0 days",
+    "schedule": ["at any time"]
+  }
+}

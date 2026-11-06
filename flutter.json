@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Flutter アプリ。android の設定を含む(github>futabooo/renovate-config:flutter)",
+  "extends": ["github>futabooo/renovate-config:android"],
+  "packageRules": [
+    {
+      "description": "dev.flutter.flutter-plugin-loader は Flutter SDK 同梱のプラグインで、settings.gradle.kts の includeBuild で SDK から読み込む。Gradle Plugin Portal・Maven には公開されておらず(Renovate は毎回 no-result で警告を出す)、版は Flutter SDK の更新と一緒に上がるため、Renovate の対象外にする",
+      "matchManagers": ["gradle"],
+      "matchDepNames": ["dev.flutter.flutter-plugin-loader"],
+      "enabled": false
+    }
+  ]
+}
