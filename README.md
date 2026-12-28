@@ -20,7 +20,7 @@ futabooo の全リポジトリで使う Renovate の [shared preset](https://doc
 
 ### automerge と major 更新の扱い
 
-`automerge.json` は `platformAutomerge: false` にして、GitHub の auto-merge ではなく Renovate 自身にマージさせる。GitHub の auto-merge は必須 status check が未設定だと CI の完了前や失敗時にマージされることがあるため。Renovate 自身の automerge はすべての status check の成功を待つ。マージは platform automerge より遅く、Renovate の次回実行以降になる。
+`automerge.json` は `platformAutomerge: false` にして、GitHub の auto-merge ではなく Renovate 自身にマージさせる。GitHub の auto-merge は必須 status check が未設定だと CI の完了前や失敗時にマージされることがあるため。Renovate 自身の automerge はすべての status check の成功を待ち、status check が 1 つも無い PR は成功を確認できないため automerge しない(`ignoreTests` は false のまま)。マージは platform automerge より遅く、Renovate の次回実行以降になる。
 
 major 更新は automerge しない。`default.json` が `renovate/major` ラベルを付け、Devin Review Autoapprover(shadow mode)がこのラベルの PR だけを判定する。Autoapprover は approve せず verdict を残し、マージするかは人が判断する。
 
