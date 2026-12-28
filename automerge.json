@@ -1,14 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "1.0.0 以上の minor / patch を CI 通過後に automerge する。無料プランの private リポジトリでは allow_auto_merge が使えないため public リポジトリだけが足す(github>futabooo/renovate-config:automerge)",
+  "description": "minor / patch を CI 通過後に automerge する。GitHub の auto-merge ではなく Renovate 自身の automerge を使うため、必須 status check が未設定のリポジトリでも CI 完了前にマージされない(github>futabooo/renovate-config:automerge)",
   "packageRules": [
     {
-      "description": "0.x は breaking change を含み得るので対象外",
+      "description": "minor / patch だけを対象にし、major は Devin Review Autoapprover で人が判断する",
       "matchUpdateTypes": ["minor", "patch"],
-      "matchCurrentVersion": "!/^0/",
       "automerge": true,
       "automergeType": "pr",
-      "platformAutomerge": true
+      "platformAutomerge": false
     }
   ]
 }

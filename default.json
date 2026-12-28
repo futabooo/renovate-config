@@ -16,6 +16,11 @@
   },
   "packageRules": [
     {
+      "description": "major 更新を Devin Review Autoapprover の対象として識別できるようにする。Autoapprover は shadow mode で verdict だけ出し、マージ判断は人が行う",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["renovate/major"]
+    },
+    {
       "description": "CI 系の更新はアプリやライブラリの利用者に関係ないので ci ラベルを付ける。リリースノートを生成するリポジトリは .github/release.yml で除外する。custom.regex は renovate-config workflow の Renovate イメージなど CI の道具の更新",
       "matchManagers": [
         "github-actions",
@@ -24,12 +29,18 @@
         "custom.regex"
       ],
       "addLabels": ["ci"]
+    },
+    {
+      "description": "config:best-practices の npm だけ 3 日待つルールを共通の 7 日にそろえる。release timestamp を扱えない update type は preset 側の除外ルールを残すため対象外にする",
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest", "pinDigest"],
+      "minimumReleaseAge": "7 days"
     }
   ],
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["dependencies", "security"],
-    "minimumReleaseAge": "0 days",
+    "minimumReleaseAge": "7 days",
     "schedule": ["at any time"]
   }
 }
