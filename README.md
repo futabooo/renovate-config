@@ -8,8 +8,8 @@ futabooo の全リポジトリで使う Renovate の [shared preset](https://doc
 
 | preset | `extends` に書く名前 | 内容 | 使うリポジトリ |
 | :-- | :-- | :-- | :-- |
-| `default.json` | `github>futabooo/renovate-config` | 言語非依存の共通: `config:best-practices`・JST・金曜朝のスケジュール・7 日の `minimumReleaseAge`・`dependencies` ラベル・CI 系の更新に `ci` ラベル・脆弱性は即時・lockfile メンテナンスも金曜 | 全部 |
-| `automerge.json` | `…:automerge` | 1.0.0 以上の minor / patch を Renovate 自身の automerge でマージ(`platformAutomerge: false`) | 全部 |
+| `default.json` | `github>futabooo/renovate-config` | 言語非依存の共通: `config:best-practices`・JST・金曜朝のスケジュール・7 日の `minimumReleaseAge`・`dependencies` ラベル・CI 系の更新に `ci` ラベル・脆弱性 fix は即時 PR 作成・lockfile メンテナンスも金曜 | 全部 |
+| `automerge.json` | `…:automerge` | `0.x` を含む minor / patch を Renovate 自身の automerge でマージ(`platformAutomerge: false`) | 全部 |
 | `node.json` | `…:node` | cloudflare / hono / drizzle / testing / vite の group | Node・Cloudflare Workers のプロジェクト |
 | `android.json` | `…:android` | Gradle / AGP / Kotlin を 1 本の PR に | Android アプリ |
 | `flutter.json` | `…:flutter` | `android` + `dev.flutter.flutter-plugin-loader` を対象外に | Flutter アプリ |
@@ -21,6 +21,8 @@ futabooo の全リポジトリで使う Renovate の [shared preset](https://doc
 ### automerge と major 更新の扱い
 
 `automerge.json` は `platformAutomerge: false` にして、GitHub の auto-merge ではなく Renovate 自身にマージさせる。GitHub の auto-merge は必須 status check が未設定だと CI の完了前や失敗時にマージされることがあるため。Renovate 自身の automerge はすべての status check の成功を待ち、status check が 1 つも無い PR は成功を確認できないため automerge しない(`ignoreTests` は false のまま)。マージは platform automerge より遅く、Renovate の次回実行以降になる。
+
+`default.json` の `minimumReleaseAge: 7 days` により、公開から 7 日経っていない更新には `renovate/stability-days` の pending status check が付き、automerge もその通過を待つ。脆弱性 fix は PR の作成だけ即時に行い、automerge の待機は通常の更新と同じにする。緊急時は待たずに人が手動マージする。
 
 major 更新は automerge しない。`default.json` が `renovate/major` ラベルを付け、Devin Review Autoapprover(shadow mode)がこのラベルの PR だけを判定する。Autoapprover は approve せず verdict を残し、マージするかは人が判断する。
 

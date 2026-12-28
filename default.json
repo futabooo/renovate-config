@@ -34,7 +34,6 @@
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["dependencies", "security"],
-    "minimumReleaseAge": "0 days",
     "schedule": ["at any time"]
   }
 }
