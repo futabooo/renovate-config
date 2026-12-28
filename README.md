@@ -22,7 +22,7 @@ futabooo の全リポジトリで使う Renovate の [shared preset](https://doc
 
 `automerge.json` は `platformAutomerge: false` にして、GitHub の auto-merge ではなく Renovate 自身にマージさせる。GitHub の auto-merge は必須 status check が未設定だと CI の完了前や失敗時にマージされることがあるため。Renovate 自身の automerge はすべての status check の成功を待ち、status check が 1 つも無い PR は成功を確認できないため automerge しない(`ignoreTests` は false のまま)。マージは platform automerge より遅く、Renovate の次回実行以降になる。
 
-`default.json` の `minimumReleaseAge: 7 days` により、Renovate は公開から 7 日経っていないバージョンを安定版として扱わない。通常更新・脆弱性 fix とも 7 日未満のバージョンは automerge されない。脆弱性 fix は 7 日経過後には金曜の通常枠を待たず PR になる。緊急時は待たずに人が手動で更新・マージする。
+`default.json` の `minimumReleaseAge: 7 days` により、Renovate は公開から 7 日経っていないバージョンを安定版として扱わない。通常更新・脆弱性 fix とも 7 日未満のバージョンは automerge されない。`config:best-practices` は npm だけ 3 日にする package rule を持つため、`default.json` 側で npm も 7 日にそろえている。脆弱性 fix は 7 日経過後には金曜の通常枠を待たず PR になる。緊急時は待たずに人が手動で更新・マージする。
 
 major 更新は automerge しない。`default.json` が `renovate/major` ラベルを付け、Devin Review Autoapprover(shadow mode)がこのラベルの PR だけを判定する。Autoapprover は approve せず verdict を残し、マージするかは人が判断する。
 

@@ -29,6 +29,12 @@
         "custom.regex"
       ],
       "addLabels": ["ci"]
+    },
+    {
+      "description": "config:best-practices の npm だけ 3 日待つルールを共通の 7 日にそろえる。release timestamp を扱えない update type は preset 側の除外ルールを残すため対象外にする",
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest", "pinDigest"],
+      "minimumReleaseAge": "7 days"
     }
   ],
   "vulnerabilityAlerts": {
