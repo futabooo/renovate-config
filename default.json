@@ -16,6 +16,11 @@
   },
   "packageRules": [
     {
+      "description": "major 更新を Devin Review Autoapprover の対象として識別できるようにする。Autoapprover は shadow mode で verdict だけ出し、マージ判断は人が行う",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["renovate/major"]
+    },
+    {
       "description": "CI 系の更新はアプリやライブラリの利用者に関係ないので ci ラベルを付ける。リリースノートを生成するリポジトリは .github/release.yml で除外する。custom.regex は renovate-config workflow の Renovate イメージなど CI の道具の更新",
       "matchManagers": [
         "github-actions",
